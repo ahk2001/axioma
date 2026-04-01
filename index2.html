@@ -370,6 +370,49 @@
                 transform: scale(1.02);
             }
         }
+
+        /* ========================================= */
+        /*   4. TRANSFORMAÇÃO SECTION (DOBRA 4)      */
+        /* ========================================= */
+        #transformation {
+            height: 100vh;
+            background-color: var(--c-dark); /* Mantendo a identidade escura p/ essa sessão */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .image-reveal-container {
+            position: relative;
+            width: 95vw;
+            height: 90vh;
+            /* Abordagem responsiva perfeitamente enquadrada em 16:9 */
+            max-width: calc(90vh * (16 / 9));
+            max-height: calc(95vw * (9 / 16));
+            border: 2px solid #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .transformation-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .transformation-img.antes {
+            z-index: 1;
+        }
+
+        .transformation-img.depois {
+            z-index: 2;
+            opacity: 0;
+        }
     </style>
 </head>
 <body>
@@ -462,6 +505,18 @@
         <p class="portfolio-desc">
             A excelência se revela nos detalhes. Nosso portfólio é o reflexo da nossa paixão por uma arquitetura atemporal e acabamentos impecáveis. Cada projeto entregue é uma nova referência no alto padrão.
         </p>
+    </section>
+
+    <!-- ======================================= -->
+    <!--    4. TRANSFORMAÇÃO SECTION (DOBRA 4)   -->
+    <!-- ======================================= -->
+    <section id="transformation">
+        <div class="image-reveal-container">
+            <!-- Imagem de fundo (Projeto/Antes) -->
+            <img src="./sessao4 img antes.webp" alt="Projeto/Antes" class="transformation-img antes">
+            <!-- Imagem de frente (Realidade/Depois) -->
+            <img src="./sessao4 imgdepois.webp" alt="Realidade/Depois" class="transformation-img depois">
+        </div>
     </section>
 
 
@@ -609,6 +664,21 @@
         document.addEventListener('click', (e) => {
             if (!e.target.closest('.gallery-item')) {
                 galleryItems.forEach(i => i.classList.remove('active'));
+            }
+        });
+
+        // -----------------------------------------------------
+        // 6. TRANSFORMAÇÃO (PROJETO VS REALIDADE)
+        // -----------------------------------------------------
+        gsap.to('.transformation-img.depois', {
+            opacity: 1,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: '#transformation',
+                start: 'center center',
+                end: '+=1500',
+                pin: true,
+                scrub: 1
             }
         });
 
