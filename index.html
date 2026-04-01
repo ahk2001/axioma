@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Axioma - Construtora</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <!-- Fira Mono para o Head e Manrope (do Design System) para Body -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&family=Manrope:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- GSAP / ScrollTrigger / Lenis (Via CDN recomendada) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+
+    <style>
+        /* --- DESIGN SYSTEM VARS (Personalizado para marca AXIOMA) --- */
+        :root {
+            --c-bg: #E3E1DC;     /* Stone/Concrete */
+            --c-dark: #121212;   /* Dark Matter */
+            --c-accent: #D4AF37; /* Amarelo/Ouro da marca substituindo o verde original */
+            --font-display: 'Fira Mono', monospace;
+            --font-body: 'Manrope', sans-serif;
+            --spacing-layout: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            :root {
+                --spacing-layout: 4rem;
+            }
+        }
+
+        /* --- RESET & ESTRUTURA BASE --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--c-dark);
+            color: var(--c-bg);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- LENIS SMOOTH SCROLL --- */
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+        .lenis.lenis-scrolling iframe { pointer-events: none; }
+
+        /* --- HERO PINNED SECTION --- */
+        #hero-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background-color: var(--c-dark); /* Fundo base para carregar enquanto frames n chegam */
+        }
+
+        /* Canvas Fullscreen - Responsável pelo fundo "vídeo" */
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Object fit cover é feito no JS para canvas, mas a escala ajuda no preenchimento e antialiasing nas beiradas */
+            transform: scale(1.02); 
+            z-index: 1;
+        }
+
+        /* Sobreposição para garantir bom contraste do vidro com fotos variadas */
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            /* Leve vinheta e escurecimento no topo/baixo */
+            background: linear-gradient(180deg, rgba(18,18,18,0.4) 0%, transparent 40%, transparent 80%, rgba(18,18,18,0.6) 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* --- HEADER --- */
+        #header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: var(--spacing-layout);
+            z-index: 10;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: flex-start;
+            will-change: transform, opacity, filter;
+        }
+
+        #logo {
+            height: 48px;
+            object-fit: contain;
+            /* Estado inicial para animação de load */
+            opacity: 0; 
+            filter: blur(20px);
+            will-change: transform, opacity, filter;
+        }
+        
+        @media (max-width: 768px) {
+            #logo {
+                height: 36px;
+            }
+        }
+
+        /* --- CONTEÚDO CENTRAL (AXIOMA) --- */
+        #hero-content {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            pointer-events: none;
+            will-change: transform, opacity, filter;
+        }
+
+        #title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 16vw, 15rem);
+            font-weight: 700;
+            line-height: 1;
+            margin: 0;
+            letter-spacing: -0.05em;
+            
+            /* -- Estética Translúcida / Glassmorphism Sofisticado -- */
+            /* Textura transparente fundindo com a luz */
+            color: rgba(255, 255, 255, 0.4); 
+            -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.6);
+            mix-blend-mode: plus-lighter; 
+            text-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 255, 255, 0.1);
+            
+            /* Estado inicial para animação de load */
+            opacity: 0;
+            filter: blur(20px);
+            will-change: transform, opacity, filter;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        /* --- SEÇÃO FANTASMA PÓS-HERO --- */
+        /* Exigida para que haja rolagem na página após o Pinned Canvas da primeira dobra */
+        .content-section {
+            height: 120vh;
+            background-color: var(--c-dark);
+            position: relative;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .scroll-hint {
+            color: var(--c-accent); /* Utilizando o Amarelo Extraído/Substituído */
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. SEÇÃO HERO (Fixada durante scroll) -->
+    <section id="hero-container">
+        
+        <!-- Canvas de alta performance reproduzindo a sequência -->
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-overlay"></div>
+
+        <!-- Cabeçalho Superior Esquerdo -->
+        <header id="header">
+            <!-- Caminho da logo fornecido no escopo -->
+            <img src="./elemento logo fundo escuro.png" alt="Axioma Logo" id="logo">
+        </header>
+
+        <!-- Letreiro Central Glassmorphism -->
+        <div id="hero-content">
+            <h1 id="title">AXIOMA</h1>
+        </div>
+
+    </section>
+
+    <!-- 2. PRÓXIMO CONTEÚDO (Permite scrollar o body) -->
+    <section class="content-section">
+        <div class="scroll-hint">Conteúdo Construtora</div>
+    </section>
+
+    <script>
+        // -----------------------------------------------------
+        // A. OTIMIZAÇÃO: Integração Lenis + GSAP RAF
+        // -----------------------------------------------------
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            smooth: true,
+        });
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Conecta o scroll updater do Lenis ao ScrollTrigger
+        lenis.on('scroll', ScrollTrigger.update);
+        
+        // Unifica a Thread de animação no Ticker do GSAP (Melhor Perf. p/ Canvas e Scroll)
+        gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+
+        // -----------------------------------------------------
+        // B. EFEITOS DE ENTRADA (ON LOAD)
+        // -----------------------------------------------------
+        window.addEventListener('load', () => {
+            // Conta a posição do scroll nativo da página
+            const scrollPos = window.scrollY || window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollPos > 30) {
+                // Se a página já foi recarregada no meio, não rodamos a animação estética inicial.
+                // Forçamos instantaneamente os elementos INTERNOS para opacidade 1. 
+                // Eles não ficarão visíveis agora porque os CONTÊINERES externos já estarão 
+                // reajustados pelo ScrollTrigger para opacidade 0 de acordo com seu Scroll.
+                gsap.set(['#logo', '#title'], {
+                    opacity: 1,
+                    filter: 'blur(0px)'
+                });
+            } else {
+                // Se estivermos na primeira dobra (topo absoluto), o efeito é reproduzido com toda elegância:
+                gsap.to(['#logo', '#title'], {
+                    opacity: 1,
+                    filter: 'blur(0px)',   
+                    duration: 2.2,
+                    ease: 'power3.out',
+                    stagger: 0.2, // Logotipo surge uma fração antes
+                    delay: 0.1
+                });
+            }
+        });
+
+        // -----------------------------------------------------
+        // C. EFEITOS DE SCROLL (PARALLAX NEGATIVO E REBOBINA)
+        // -----------------------------------------------------
+        // Aplicamos a animação de SCROLL nos CONTÊINERES ('#header' e '#hero-content').
+        // Dividir a animação evita o bug do GSAP conflitar a Animação de Entrada com a do ScrollTrigger.
+        // Assim, eles apagam certinho no scroll e REACENDEM no rewind sem problemas 
+        gsap.to(['#header', '#hero-content'], {
+            yPercent: -150,          // Parallax subindo fora do campo de visão
+            opacity: 0,              // Desaparece com facilidade
+            filter: 'blur(20px)',    // Fica embaçado ao sair
+            ease: 'none',            // Linear é a regra de ouro para Scrubbing impecável
+            scrollTrigger: {
+                trigger: '#hero-container',
+                start: 'top top',
+                end: '+=800',        // Após rolar essa altura eles já somem da tela 
+                scrub: true,         // ESSENCIAL: Permite que ao rolar o scroll pra cima as animações de saída sejam REBOBINADAS!
+            }
+        });
+
+        // -----------------------------------------------------
+        // D. LÓGICA DE SEQUÊNCIA DE FRAMES NO CANVAS (O "VÍDEO")
+        // -----------------------------------------------------
+        const canvas = document.getElementById("hero-canvas");
+        const context = canvas.getContext("2d");
+
+        // Setar dinamicamente para manter aspecto Hi-Res / Evitar serrilhado
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            render(); 
+        }
+        window.addEventListener("resize", resizeCanvas);
+
+        // ---------- VARIÁvEIS EDITÁVEIS PARA O USUÁRIO ----------
+        const frameCount = 98; // Total de imagens da sequência
+        
+        // Essa função puxa cada frame dinamicamente.
+        // A lógica do padStart(3, '0') cria ex: ezgif-frame-001.jpg a ezgif-frame-098.jpg 
+        const currentFrame = (index) => {
+            // Edite a pasta aqui, caso suas imagens fiquem na raiz ou noutra subpasta
+            return `./frames/ezgif-frame-${(index + 1).toString().padStart(3, '0')}.jpg`;
+        };
+        // --------------------------------------------------------
+
+        const images = [];
+        const frames = { frame: 0 }; 
+
+        // 1. Pré-carga na memória
+        for (let i = 0; i < frameCount; i++) {
+            const img = new Image();
+            img.src = currentFrame(i); 
+            images.push(img);
+        }
+
+        // 2. Dar Draw apenas quando a tela for redimensionada ou img[0] estiver viva
+        images[0].onload = () => {
+            resizeCanvas(); 
+        };
+
+        // 3. Renderiza frames cobrindo toda a tela perfeitamente simulando CSS "object-fit: cover"
+        function render() {
+            const img = images[frames.frame];
+            // Se o usuário rolou rápido e não puxou a img do buffer local na hr, ignora
+            if (!img || !img.complete) return; 
+            
+            const hRatio = canvas.width / img.width;
+            const vRatio = canvas.height / img.height;
+            const ratio = Math.max(hRatio, vRatio); // Max for cover, Min for contain
+            
+            const centerShift_x = (canvas.width - img.width * ratio) / 2;
+            const centerShift_y = (canvas.height - img.height * ratio) / 2;
+            
+            context.clearRect(0, 0, canvas.width, canvas.height); 
+            context.drawImage(
+                img, 
+                0, 0, img.width, img.height,       // Source params
+                centerShift_x, centerShift_y, img.width * ratio, img.height * ratio // Destination params
+            );
+        }
+
+        // 4. ScrollTrigger travando o canvas e rolando a animação
+        gsap.to(frames, {
+            frame: frameCount - 1,
+            snap: "frame",     // Mantém em index inteiro para não dar erro na Array image[idx]
+            ease: "none",      
+            scrollTrigger: {
+                trigger: "#hero-container",
+                start: "top top",
+                end: "+=2500", // Aumente este valor (ex +4000) se quiser um vídeo mais "longo" de rolar
+                scrub: 0.5,    // Permite variação de desaceleração suave (lag do wheel) no render
+                pin: true,     // Trava a div inteira que abraça o canvas
+            },
+            onUpdate: render   // Ao variar o frames.frame, puxa o Draw
+        });
+
+    </script>
+</body>
+</html>

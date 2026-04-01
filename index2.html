@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Axioma - Site Completo (Dobra 1 e 2)</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <!-- Fira Mono para títulos, Manrope para textos -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&family=Manrope:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- GSAP / ScrollTrigger / Lenis (Via CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+
+    <style>
+        /* --- DESIGN SYSTEM VARS --- */
+        :root {
+            --c-bg: #FFFFFF;     /* Fundo Branco (Light Mode) */
+            --c-dark: #121212;   /* Texto escuro */
+            --c-accent: #D4AF37; /* Amarelo da logo AXIOMA */
+            --font-display: 'Fira Mono', monospace;
+            --font-body: 'Manrope', sans-serif;
+            --spacing-layout: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            :root {
+                --spacing-layout: 4rem;
+            }
+        }
+
+        /* --- RESET & ESTRUTURA BASE --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--c-bg); /* O BODY todo herdará o Light Mode puro */
+            color: var(--c-dark);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- LENIS SMOOTH SCROLL --- */
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+        .lenis.lenis-scrolling iframe { pointer-events: none; }
+
+        /* ========================================= */
+        /*          1. HERO SECTION (DOBRA 1)        */
+        /* ========================================= */
+
+        /* A seção Hero precisa forçar um fundo dark caso os frames demorem a carregar */
+        #hero-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background-color: var(--c-dark);
+        }
+
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform: scale(1.02); 
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(18,18,18,0.4) 0%, transparent 40%, transparent 80%, rgba(18,18,18,0.6) 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        #header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: var(--spacing-layout);
+            z-index: 10;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: flex-start;
+            will-change: transform, opacity, filter;
+        }
+
+        #logo {
+            height: 48px;
+            object-fit: contain;
+            opacity: 0; 
+            filter: blur(20px);
+            will-change: transform, opacity, filter;
+        }
+        
+        @media (max-width: 768px) {
+            #logo { height: 36px; }
+        }
+
+        #hero-content {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            pointer-events: none;
+            will-change: transform, opacity, filter;
+        }
+
+        #title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 16vw, 15rem);
+            font-weight: 700;
+            line-height: 1;
+            margin: 0;
+            letter-spacing: -0.05em;
+            color: rgba(255, 255, 255, 0.4); 
+            -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.6);
+            mix-blend-mode: plus-lighter; 
+            text-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 255, 255, 0.1);
+            opacity: 0;
+            filter: blur(20px);
+            will-change: transform, opacity, filter;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+
+        /* ========================================= */
+        /*        2. SOBRE NÓS SECTION (DOBRA 2)     */
+        /* ========================================= */
+
+        .sobre-nos {
+            min-height: 100vh;
+            background-color: var(--c-bg); /* Fundo branco puro da dobra */
+            padding: calc(var(--spacing-layout) * 2) var(--spacing-layout);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .sobre-nos-grid {
+            max-width: 1400px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .sobre-nos-grid {
+                grid-template-columns: 1fr 1.1fr; /* Coluna da imagem levemente maior */
+                gap: 6rem;
+            }
+        }
+
+        /* --- Textos (Light Mode Apperance) --- */
+        .sobre-text-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .sobre-title {
+            font-family: var(--font-display);
+            color: var(--c-accent); /* Amarelo da Marca */
+            font-size: 0.875rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            margin-top: 0;
+        }
+
+        .sobre-subtitle {
+            font-family: var(--font-body);
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            color: var(--c-dark); /* Texto pretaço luxuoso para fundo claro */
+            font-weight: 700;
+            line-height: 1.1;
+            margin-top: 0;
+            margin-bottom: 2rem;
+            letter-spacing: -0.03em;
+        }
+
+        .sobre-desc {
+            font-family: var(--font-body);
+            color: rgba(18, 18, 18, 0.7); /* Cinza escurecido com leve transparência para leitura suave */
+            font-size: 1.125rem;
+            line-height: 1.7;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            font-weight: 400; /* Mais peso e legibilidade num fundo claro */
+            max-width: 90%;
+        }
+
+        /* --- Imagem --- */
+        .sobre-img-col {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .sobre-img-wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            border-radius: 24px;   
+            overflow: hidden; /* Cobre o vazamento da imagem caso dê zoom */
+            box-shadow: 0 40px 90px rgba(0,0,0,0.12); /* Sombra difusa mais leve para contrastar bem c/ fundo branco */
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .sobre-img {
+            width: 100%;
+            height: auto;          
+            display: block;
+            transform-origin: center;
+            will-change: transform; 
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ======================================= -->
+    <!--          1. HERO SECTION                -->
+    <!-- ======================================= -->
+    <section id="hero-container">
+        
+        <!-- Vídeo Seq Canvas -->
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-overlay"></div>
+
+        <!-- Header -->
+        <header id="header">
+            <img src="./elemento logo fundo escuro.png" alt="Axioma Logo" id="logo">
+        </header>
+
+        <!-- AXIOMA -->
+        <div id="hero-content">
+            <h1 id="title">AXIOMA</h1>
+        </div>
+
+    </section>
+
+    <!-- ======================================= -->
+    <!--          2. SOBRE NÓS SECTION           -->
+    <!-- ======================================= -->
+    <section class="sobre-nos">
+        <div class="sobre-nos-grid">
+            
+            <!-- Coluna 1: Textos -->
+            <div class="sobre-text-col">
+                <h2 class="sobre-title">AXIOMA: A ESSÊNCIA DO ALTO PADRÃO</h2>
+                <h3 class="sobre-subtitle">Materializando sua visão de lar.</h3>
+                
+                <p class="sobre-desc">
+                    Axioma, em sua essência, é uma verdade fundamental. Para nós, essa verdade reside na busca incessante pela excelência e na materialização de espaços que transcendem o conceito de moradia.
+                </p>
+                <p class="sobre-desc">
+                    Somos uma construtora focada em alto padrão, onde cada detalhe é uma afirmação de sofisticação. Nossa precisão é o compromisso que assumimos, e o resultado é uma obra de arte habitável.
+                </p>
+                <p class="sobre-desc">
+                    Sua visão de lar, do conceito à execução impecável, encontra na Axioma o parceiro ideal. Utilizamos materiais nobres e design atemporal para criar legados.
+                </p>
+            </div>
+
+            <!-- Coluna 2: Imagem Animada -->
+            <div class="sobre-img-col">
+                <div class="sobre-img-wrapper">
+                    <img src="./SESSAO2.webp" alt="Arquitetura de Alto Padrão Axioma" class="sobre-img">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- SCRIPTS ENGINES (GSAP & LENIS) -->
+    <script>
+        // -----------------------------------------------------
+        // 1. OTIMIZAÇÃO: Integração Lenis + GSAP RAF
+        // -----------------------------------------------------
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            smooth: true,
+        });
+
+        gsap.registerPlugin(ScrollTrigger);
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+
+
+        // -----------------------------------------------------
+        // 2. ENTRADA E SAÍDA DA DOBRA HERO (AXIOMA)
+        // -----------------------------------------------------
+        window.addEventListener('load', () => {
+            const scrollPos = window.scrollY || window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollPos > 30) {
+                gsap.set(['#logo', '#title'], { opacity: 1, filter: 'blur(0px)' });
+            } else {
+                gsap.to(['#logo', '#title'], {
+                    opacity: 1, filter: 'blur(0px)',   
+                    duration: 2.2, ease: 'power3.out', stagger: 0.2, delay: 0.1
+                });
+            }
+        });
+
+        // Efeito de rolagem/rebobinação pra caixa da logo e caixa do título
+        gsap.to(['#header', '#hero-content'], {
+            yPercent: -150,          
+            opacity: 0,              
+            filter: 'blur(20px)',    
+            ease: 'none',            
+            scrollTrigger: {
+                trigger: '#hero-container',
+                start: 'top top',
+                end: '+=800',        
+                scrub: true,         
+            }
+        });
+
+
+        // -----------------------------------------------------
+        // 3. ENGINE VÍDEO CANVAS
+        // -----------------------------------------------------
+        const canvas = document.getElementById("hero-canvas");
+        const context = canvas.getContext("2d");
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            render(); 
+        }
+        window.addEventListener("resize", resizeCanvas);
+
+        const frameCount = 98; // Total de extracoes de frame
+        
+        const currentFrame = (index) => {
+            return `./frames/ezgif-frame-${(index + 1).toString().padStart(3, '0')}.jpg`;
+        };
+
+        const images = [];
+        const frames = { frame: 0 }; 
+
+        for (let i = 0; i < frameCount; i++) {
+            const img = new Image();
+            img.src = currentFrame(i); 
+            images.push(img);
+        }
+
+        images[0].onload = () => { resizeCanvas(); };
+
+        function render() {
+            const img = images[frames.frame];
+            if (!img || !img.complete) return; 
+            
+            const hRatio = canvas.width / img.width;
+            const vRatio = canvas.height / img.height;
+            const ratio = Math.max(hRatio, vRatio); 
+            
+            const centerShift_x = (canvas.width - img.width * ratio) / 2;
+            const centerShift_y = (canvas.height - img.height * ratio) / 2;
+            
+            context.clearRect(0, 0, canvas.width, canvas.height); 
+            context.drawImage(
+                img, 
+                0, 0, img.width, img.height,       
+                centerShift_x, centerShift_y, img.width * ratio, img.height * ratio 
+            );
+        }
+
+        gsap.to(frames, {
+            frame: frameCount - 1,
+            snap: "frame",     
+            ease: "none",      
+            scrollTrigger: {
+                trigger: "#hero-container",
+                start: "top top",
+                end: "+=2500", 
+                scrub: 0.5,    
+                pin: true,     
+            },
+            onUpdate: render   
+        });
+
+
+        // -----------------------------------------------------
+        // 4. ZOOM SCROLL "SOBRE NÓS" IMAGEM
+        // -----------------------------------------------------
+        gsap.to('.sobre-img', {
+            scale: 1.15,               
+            ease: 'none',              
+            scrollTrigger: {
+                trigger: '.sobre-nos', 
+                start: 'top bottom',   
+                end: 'bottom top',     
+                scrub: true            
+            }
+        });
+
+    </script>
+</body>
+</html>
