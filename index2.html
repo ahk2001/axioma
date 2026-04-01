@@ -234,6 +234,142 @@
             will-change: transform; 
         }
 
+        /* ========================================= */
+        /*        3. PORTFÓLIO SECTION (DOBRA 3)     */
+        /* ========================================= */
+
+        #portfolio {
+            padding: calc(var(--spacing-layout) * 3) var(--spacing-layout);
+            background-color: var(--c-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .portfolio-title {
+            font-family: var(--font-display);
+            color: var(--c-accent);
+            font-size: 2rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            margin-top: 0;
+        }
+
+        .portfolio-desc {
+            font-family: var(--font-body);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.05rem;
+            font-weight: 300;
+            text-align: center;
+            max-width: 800px;
+            margin: 3rem auto 0 auto;
+            line-height: 1.6;
+            padding: 0 1rem;
+        }
+
+        .gallery-container {
+            display: flex;
+            width: 90vw;
+            max-width: 1200px;
+            height: 60vh;
+            min-height: 400px;
+            gap: 15px; 
+            padding: 20px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            flex: 1; 
+            border-radius: 20px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: grayscale(100%); 
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .gallery-item:hover,
+        .gallery-item.active {
+            flex: 6; 
+            filter: grayscale(0%); 
+            transform: scale(1.03); 
+            z-index: 10;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .gallery-item:hover::after,
+        .gallery-item.active::after {
+            opacity: 1;
+        }
+
+        .gallery-title {
+            position: absolute;
+            bottom: 2rem;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-family: var(--font-display);
+            color: #FFFFFF;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease;
+            z-index: 20;
+            pointer-events: none;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.6); /* Leve sombra para destacar mais */
+        }
+
+        .gallery-item:hover .gallery-title,
+        .gallery-item.active .gallery-title {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.2s; /* Atraso sutil para aparecer junto ao final da expansão */
+        }
+
+        @media (max-width: 768px) {
+            .gallery-title {
+                font-size: 0.9rem;
+                bottom: 1.5rem;
+            }
+            .portfolio-title {
+                font-size: 1.5rem;
+                margin-bottom: 2rem;
+            }
+            .gallery-container {
+                gap: 8px;
+                height: 50vh;
+            }
+            .gallery-item {
+                border-radius: 12px;
+            }
+            .gallery-item:hover,
+            .gallery-item.active {
+                flex: 4; 
+                transform: scale(1.02);
+            }
+        }
     </style>
 </head>
 <body>
@@ -289,6 +425,43 @@
             </div>
 
         </div>
+    </section>
+
+    <!-- ======================================= -->
+    <!--        3. PORTFÓLIO SECTION             -->
+    <!-- ======================================= -->
+    <section id="portfolio">
+        <h2 class="portfolio-title">NOSSO PORTFÓLIO</h2>
+        <div class="gallery-container">
+            <!-- Item 1 -->
+            <div class="gallery-item" style="background-image: url('./sessao3 img1.webp');">
+                <span class="gallery-title">VILLA LUMINA</span>
+            </div>
+            
+            <!-- Item 2 -->
+            <div class="gallery-item" style="background-image: url('./sessao3 img2.webp');">
+                <span class="gallery-title">RESIDENCIAL MIRANTE</span>
+            </div>
+            
+            <!-- Item 3 -->
+            <div class="gallery-item" style="background-image: url('./sessao3 img3.webp');">
+                <span class="gallery-title">RESIDENCIAL ÁTRIO</span>
+            </div>
+            
+            <!-- Item 4 -->
+            <div class="gallery-item" style="background-image: url('./sessao3 img4.webp');">
+                <span class="gallery-title">RESERVA AXIOMA</span>
+            </div>
+            
+            <!-- Item 5 -->
+            <div class="gallery-item" style="background-image: url('./sessao3 img5.webp');">
+                <span class="gallery-title">VILLA HORIZON</span>
+            </div>
+        </div>
+
+        <p class="portfolio-desc">
+            A excelência se revela nos detalhes. Nosso portfólio é o reflexo da nossa paixão por uma arquitetura atemporal e acabamentos impecáveis. Cada projeto entregue é uma nova referência no alto padrão.
+        </p>
     </section>
 
 
@@ -418,6 +591,24 @@
                 start: 'top bottom',   
                 end: 'bottom top',     
                 scrub: true            
+            }
+        });
+
+        // -----------------------------------------------------
+        // 5. INTERATIVIDADE DA GALERIA (PORTFÓLIO)
+        // -----------------------------------------------------
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                galleryItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.gallery-item')) {
+                galleryItems.forEach(i => i.classList.remove('active'));
             }
         });
 
