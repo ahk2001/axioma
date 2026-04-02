@@ -862,6 +862,174 @@
             0% { transform: translateX(-100%) skewX(-12deg); }
             100% { transform: translateX(200%) skewX(-12deg); }
         }
+
+        .img-mobile { display: none !important; }
+        .br-mobile { display: none; }
+
+        /* ========================================= */
+        /*   📱 AJUSTES DE RESPONSIVIDADE (MOBILE)   */
+        /* ========================================= */
+        @media (max-width: 768px) {
+            /* 1. Ajustes Globais e Tipografia */
+            .sobre-nos, 
+            #portfolio, 
+            #project-creation, 
+            #site-footer {
+                padding: 60px 20px !important;
+            }
+
+            .img-desktop { display: none !important; }
+            .img-mobile { display: block !important; }
+            .br-mobile { display: block; }
+            
+            .sobre-title {
+                font-size: 0.70rem !important;
+                letter-spacing: 0.1em;
+                white-space: nowrap;
+                margin-top: -10px;
+            }
+
+            .project-subtitle {
+                font-size: 0.70rem !important;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                margin-bottom: 2rem !important;
+            }
+
+            .portfolio-title {
+                font-size: clamp(1rem, 7vw, 1.4rem) !important;
+                white-space: nowrap;
+                letter-spacing: 0.1em;
+                margin-bottom: 2rem;
+            }
+
+            .sobre-subtitle, 
+            .project-title, 
+            .footer-cta-text-clean,
+            h2, h3 {
+                font-size: clamp(1.8rem, 8vw, 2.5rem) !important;
+                line-height: 1.2;
+                word-wrap: break-word;
+                hyphens: auto;
+            }
+
+            /* 2. Primeira Dobra (Hero) */
+            #header {
+                justify-content: center !important;
+            }
+            #logo {
+                height: 32px !important;
+            }
+            #hero-content {
+                padding: 0 20px;
+                box-sizing: border-box;
+            }
+            #title {
+                font-size: clamp(3rem, 16vw, 5rem) !important;
+                line-height: 1;
+                margin: 0;
+            }
+
+            /* 3. Segunda Dobra (Sobre Nós) */
+            .sobre-nos-grid {
+                display: flex !important;
+                flex-direction: column !important; /* O DOM já tem o texto antes da imagem, então column já deixa o texto no topo */
+                gap: 2.5rem;
+            }
+            .sobre-text-col {
+                align-items: center;
+                text-align: center;
+            }
+            .sobre-desc,
+            .project-desc {
+                max-width: 100%;
+                text-align: center;
+                font-size: 0.95rem !important;
+                padding: 0 15px;
+            }
+            .sobre-img-wrapper {
+                width: 100% !important;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            /* 4. Terceira Dobra (Portfólio Expansível) */
+            .gallery-container {
+                flex-direction: column !important;
+                height: 80vh !important;
+                gap: 10px !important;
+                padding: 0 !important;
+            }
+            .gallery-item {
+                flex: 1 !important;
+                width: 100% !important;
+                border-radius: 12px !important;
+            }
+            .gallery-item:hover,
+            .gallery-item.active {
+                flex: 5 !important;
+                transform: scale(1) !important;
+            }
+
+            /* 5. Quarta Dobra (Transformação) */
+            .image-reveal-container {
+                width: 90vw !important;
+                height: auto !important;
+                aspect-ratio: 4 / 5 !important;
+                max-width: none !important;
+                max-height: none !important;
+            }
+            .transformation-img.img-mobile {
+                object-fit: contain !important;
+            }
+
+            /* 6. Quinta Dobra (Arquitetura Autoral) */
+            .project-creation-container {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 2.5rem;
+            }
+            .project-creation-text-col {
+                align-items: center;
+                text-align: center;
+            }
+            .project-img-wrapper {
+                width: 100% !important;
+                height: auto !important;
+            }
+            .project-creation-img {
+                height: auto !important;
+                object-fit: contain !important;
+            }
+
+            /* 7. Sexta Dobra (Rodapé) */
+            #site-footer {
+                overflow: hidden !important; 
+            }
+            .footer-cta-left {
+                align-items: center;
+                text-align: center;
+                margin: 0 auto;
+            }
+            .footer-cta-text-clean {
+                font-size: 2rem !important;
+                margin-bottom: 1.5rem;
+            }
+            .beam-btn-wrapper {
+                transform: scale(0.9);
+            }
+            .footer-links-right {
+                align-items: center;
+                text-align: center;
+            }
+            .footer-col {
+                align-items: center;
+            }
+            .footer-giant-text-container {
+                overflow: hidden !important;
+                width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
@@ -905,7 +1073,7 @@
             <!-- Coluna 1: Textos -->
             <div class="sobre-text-col">
                 <h2 class="sobre-title">AXIOMA: A ESSÊNCIA DO ALTO PADRÃO</h2>
-                <h3 class="sobre-subtitle">Materializando sua visão de lar.</h3>
+                <h3 class="sobre-subtitle">Materializando<br class="br-mobile"> sua visão de lar.</h3>
                 
                 <p class="sobre-desc">
                     Axioma, em sua essência, é uma verdade fundamental. Para nós, essa verdade reside na busca incessante pela excelência e na materialização de espaços que transcendem o conceito de moradia.
@@ -970,10 +1138,12 @@
     <!-- ======================================= -->
     <section id="transformation">
         <div class="image-reveal-container">
-            <!-- Imagem de fundo (Projeto/Antes) -->
-            <img src="./sessao4 img antes.webp" alt="Projeto/Antes" class="transformation-img antes">
-            <!-- Imagem de frente (Realidade/Depois) -->
-            <img src="./sessao4 imgdepois.webp" alt="Realidade/Depois" class="transformation-img depois">
+            <!-- Imagens Desktop -->
+            <img src="./sessao4 img antes.webp" alt="Projeto/Antes" class="transformation-img antes img-desktop">
+            <img src="./sessao4 imgdepois.webp" alt="Realidade/Depois" class="transformation-img depois img-desktop">
+            <!-- Imagens Mobile (Formato 4:5) -->
+            <img src="./sessao4 img antes mobile.webp" alt="Projeto/Antes Mobile" class="transformation-img antes img-mobile">
+            <img src="./sessao4 img depois mobile.webp" alt="Realidade/Depois Mobile" class="transformation-img depois img-mobile">
         </div>
     </section>
 
