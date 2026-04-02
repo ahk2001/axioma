@@ -413,9 +413,153 @@
             z-index: 2;
             opacity: 0;
         }
+
+        /* ========================================= */
+        /*   5. CRIAÇÃO DE PROJETOS (DOBRA 5)        */
+        /* ========================================= */
+        #project-creation {
+            min-height: 100vh;
+            background-color: #ffffff; /* Fundo branco puro */
+            padding: calc(var(--spacing-layout) * 2) var(--spacing-layout);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-creation-container {
+            max-width: 1400px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .project-creation-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 6rem;
+            }
+        }
+
+        /* --- Imagem (Left Col) --- */
+        .project-creation-img-col {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .project-img-wrapper {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            overflow: hidden;
+            clip-path: inset(0 100% 0 0); /* Para Swipe In da esquerda para direita */
+        }
+
+        .project-creation-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: blur(15px); /* Blur in initial state */
+            transform: scale(1.05);
+            will-change: transform, filter;
+        }
+
+        /* --- Textos (Right Col) --- */
+        .project-creation-text-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        /* Os textos começarão invisíveis para entrar via GSAP */
+        .project-title, .project-subtitle, .project-desc {
+            opacity: 0;
+            transform: translateY(30px);
+            will-change: transform, opacity;
+        }
+
+        .project-title {
+            font-family: var(--font-display);
+            color: #121212;
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            margin-top: 0;
+        }
+
+        .project-subtitle {
+            font-family: var(--font-body);
+            color: var(--c-accent); /* Dourado */
+            font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+            font-weight: 500;
+            margin-bottom: 2rem;
+            margin-top: 0;
+        }
+
+        .project-desc {
+            font-family: var(--font-body);
+            color: #333333;
+            font-size: 1.125rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            margin-top: 0;
+        }
+
+        /* ==========================================
+           6. PRELOADER (HOUSEMOOD STYLE)
+           ========================================== */
+        #axioma-preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: #121212; /* Fundo escuro premium combinando com Hero */
+            z-index: 9999; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            clip-path: inset(0% 0% 0% 0%); 
+        }
+
+        .preloader-logo-wrapper {
+            overflow: hidden; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .preloader-logo {
+            width: 250px; 
+            height: auto;
+            opacity: 0;
+            transform: translateY(100%) scale(1.05); /* Logo entra de baixo subindo e ajustando escala */
+            will-change: transform, opacity;
+        }
+
+        @media (max-width: 768px) {
+            .preloader-logo {
+                width: 180px; 
+            }
+        }
     </style>
 </head>
 <body>
+
+    <!-- ==========================================
+         CONTAINER DO PRELOADER
+         ========================================== -->
+    <div id="axioma-preloader">
+        <div class="preloader-logo-wrapper">
+            <img src="./logo fundo escuro.png" alt="Axioma Logo" class="preloader-logo">
+        </div>
+    </div>
 
     <!-- ======================================= -->
     <!--          1. HERO SECTION                -->
@@ -519,6 +663,36 @@
         </div>
     </section>
 
+    <!-- ======================================= -->
+    <!--     5. CRIAÇÃO DE PROJETOS (DOBRA 5)    -->
+    <!-- ======================================= -->
+    <section id="project-creation">
+        <div class="project-creation-container">
+            <!-- Coluna 1: Imagem -->
+            <div class="project-creation-img-col">
+                <div class="project-img-wrapper">
+                    <img src="./sessao5.webp" alt="Arquitetura Autoral" class="project-creation-img">
+                </div>
+            </div>
+
+            <!-- Coluna 2: Texto -->
+            <div class="project-creation-text-col">
+                <h2 class="project-title">ARQUITETURA AUTORAL</h2>
+                <h3 class="project-subtitle">Onde a sua visão ganha forma e estrutura.</h3>
+                <!-- Inserindo 3 parágrafos elaborados como placeholders premium ou textos finais -->
+                <p class="project-desc">
+                    Acreditamos que cada projeto nasce de uma visão única. Nossa abordagem autoral transforma ideias abstratas em esboços precisos e, em seguida, em estruturas grandiosas. Desenvolvemos soluções arquitetônicas que refletem a sua identidade.
+                </p>
+                <p class="project-desc">
+                    No processo de concepção, unimos estética inovadora e funcionalidade inteligente. Nossa equipe de especialistas dedica-se a entender as nuances do que você busca, garantindo projetos exclusivos, sustentáveis e tecnicamente impecáveis.
+                </p>
+                <p class="project-desc">
+                    O acompanhamento é integral do traço inicial ao último detalhe do acabamento. Com um design apurado e planejamento rigoroso, sua obra adquire o mais alto nível de performance estrutural e refinamento visual.
+                </p>
+            </div>
+        </div>
+    </section>
+
 
     <!-- SCRIPTS ENGINES (GSAP & LENIS) -->
     <script>
@@ -541,18 +715,58 @@
 
 
         // -----------------------------------------------------
-        // 2. ENTRADA E SAÍDA DA DOBRA HERO (AXIOMA)
+        // 2. ENTRADA E SAÍDA DA DOBRA HERO (AXIOMA) + PRELOADER
         // -----------------------------------------------------
         window.addEventListener('load', () => {
             const scrollPos = window.scrollY || window.pageYOffset || document.documentElement.scrollTop;
             
             if (scrollPos > 30) {
+                // Caso a página já seja carregada fora do topo (refresh no meio da tela), ignora preloader completo
+                gsap.set('#axioma-preloader', { display: 'none' });
                 gsap.set(['#logo', '#title'], { opacity: 1, filter: 'blur(0px)' });
             } else {
-                gsap.to(['#logo', '#title'], {
-                    opacity: 1, filter: 'blur(0px)',   
-                    duration: 2.2, ease: 'power3.out', stagger: 0.2, delay: 0.1
+                // Trava o scroll do Lenovo/Lenis no topo da página e body
+                document.body.style.overflow = 'hidden';
+                lenis.stop();
+
+                // Timeline principal do Preloader - HOUSEMOOD STYLE
+                const tlPreloader = gsap.timeline({
+                    onComplete: () => {
+                        document.getElementById('axioma-preloader').style.display = 'none';
+                        document.body.style.overflow = '';
+                        lenis.start(); // Retoma o smooth scroll nativo da Lenis
+                    }
                 });
+
+                // PASSO 1: Logo Axioma revela da base estilo máscara
+                tlPreloader.to('.preloader-logo', {
+                    y: '0%',
+                    opacity: 1,
+                    scale: 1,
+                    duration: 1.5,
+                    ease: "power4.out",
+                    delay: 0.3 // Pequeno respiro após o load
+                })
+                
+                // PASSO 2: A tela preta desliza pra cima como uma cortina sutil revelando a Hero.
+                // Enquanto isso, o logo sobe no fluxo inverso da gravidade e se desfaz
+                .to('#axioma-preloader', {
+                    clipPath: 'inset(0% 0% 100% 0%)',
+                    duration: 1.3,
+                    ease: "power3.inOut"
+                }, "+=0.6") // Deixa a logo na tela por um curto instante
+                .to('.preloader-logo', {
+                    y: '-100%', 
+                    opacity: 0,
+                    duration: 1.3,
+                    ease: "power3.inOut"
+                }, "<") // Ao mesmo tempo da cortina abrindo
+
+                // PASSO 3: Interliga Animação da HERO com o fechamento do preloader
+                .to(['#logo', '#title'], {
+                    opacity: 1, filter: 'blur(0px)',   
+                    duration: 2.2, ease: 'power3.out', stagger: 0.15
+                }, "-=0.8"); // Começam a aparecer um pouco antes da cortina preta acabar de subir
             }
         });
 
@@ -681,6 +895,37 @@
                 scrub: 1
             }
         });
+
+        // -----------------------------------------------------
+        // 7. SWIPE IN - CRIAÇÃO DE PROJETOS (DOBRA 5)
+        // -----------------------------------------------------
+        const tlProjectCreation = gsap.timeline({
+            scrollTrigger: {
+                trigger: '#project-creation',
+                start: 'top 75%', // Inicia a animação quando o topo chega em 75% da altura da tela
+            }
+        });
+
+        // Revelando a imagem com inset (swipe da esquerda pra direita) e removendo blur
+        tlProjectCreation.to('.project-img-wrapper', {
+            clipPath: 'inset(0 0% 0 0)',
+            duration: 1.5,
+            ease: 'power3.inOut'
+        })
+        .to('.project-creation-img', {
+            filter: 'blur(0px)',
+            scale: 1, 
+            duration: 1.5,
+            ease: 'power3.inOut'
+        }, '<') // Sincroniza com a imagem acima
+        // Faz o fade-in + slide-up dos textos com delay a partir do inicio da timeline
+        .to(['.project-title', '.project-subtitle', '.project-desc'], {
+            opacity: 1,
+            y: 0,
+            duration: 1.2,
+            stagger: 0.15,
+            ease: 'power2.out'
+        }, '<0.5'); // Inicia 0.5s após o início das animações da imagem
 
     </script>
 </body>
