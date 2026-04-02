@@ -548,6 +548,320 @@
                 width: 180px; 
             }
         }
+        /* ==========================================
+           7. FOOTER
+           ========================================== */
+        #site-footer {
+            background-color: var(--c-dark);
+            color: var(--c-bg);
+            position: relative;
+            overflow: hidden;
+            padding-top: calc(var(--spacing-layout) * 2);
+        }
+
+        .footer-top-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-layout);
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        @media (min-width: 1024px) {
+            .footer-top-container {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: flex-start;
+            }
+        }
+
+        /* --- Esquerda: CTA --- */
+        .footer-cta-left {
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            z-index: 2;
+        }
+
+        .footer-cta-text-clean {
+            font-family: var(--font-body);
+            font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+            font-weight: 500;
+            line-height: 1.2;
+            margin: 0 0 2.5rem 0;
+            color: rgba(255,255,255,0.9);
+            letter-spacing: -0.02em;
+        }
+
+        /* --- Direita: Colunas de Links --- */
+        .footer-links-right {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            width: 100%;
+            justify-content: flex-end;
+            z-index: 2;
+        }
+        
+        @media (min-width: 768px) {
+            .footer-links-right {
+                flex-direction: row;
+                gap: 6rem;
+                width: auto;
+            }
+        }
+
+        .footer-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .footer-col-title {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--c-accent); /* Amarelo da Axioma */
+            margin: 0 0 0.5rem 0;
+        }
+
+        .footer-link, .footer-text-info {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            margin: 0;
+            display: block; /* Garante estabilidade nos links */
+        }
+
+        .footer-link:hover {
+            color: var(--c-bg);
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.05);
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: 0.8rem; /* Letras pequenas se quiser simular icones */
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background-color: var(--c-accent);
+            color: var(--c-dark);
+            transform: translateY(-3px);
+        }
+
+        /* --- Copyright Separator --- */
+        .footer-copyright {
+            max-width: 1400px;
+            margin: 4rem auto 0 auto;
+            padding: 2rem var(--spacing-layout) 0 var(--spacing-layout);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.4);
+            z-index: 2;
+        }
+
+        @media (min-width: 768px) {
+            .footer-copyright {
+                flex-direction: row;
+                margin-top: 6rem;
+            }
+        }
+
+        /* --- Letreiro Gigante --- */
+        .footer-giant-text-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin-top: 1rem;
+            z-index: 1; /* pra não sobrepor as interações */
+        }
+
+        .footer-giant-text {
+            font-family: var(--font-display);
+            font-size: 17.5vw;
+            font-weight: 700;
+            line-height: 0.75;
+            margin: 0;
+            letter-spacing: -0.05em;
+            color: rgba(255, 255, 255, 0.7); /* Opacidade = 70% pedida */
+            text-align: center;
+            white-space: nowrap;
+            width: 100%;
+            -webkit-mask-image: linear-gradient(to top, transparent 5%, black 60%);
+            mask-image: linear-gradient(to top, transparent 5%, black 60%);
+        }
+
+        .footer-giant-text span {
+            color: var(--c-accent);
+        }
+
+        /* ==========================================
+           BEAM ANIMATION BUTTON (CSS Puro)
+           ========================================== */
+        .beam-btn-wrapper {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .beam-btn-glow {
+            position: absolute;
+            top: -8px; left: -8px; right: -8px; bottom: -8px;
+            background: rgba(212, 175, 55, 0.3); /* c-accent glow verdeado com blur intenso */
+            border-radius: 9999px;
+            filter: blur(20px);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        .beam-btn-wrapper:hover .beam-btn-glow {
+            opacity: 1;
+        }
+
+        .beam-btn-border-overflow {
+            position: absolute;
+            top: -1px; left: -1px; right: -1px; bottom: -1px;
+            border-radius: 9999px;
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        .beam-btn-wrapper:hover .beam-btn-border-overflow {
+            opacity: 1;
+        }
+
+        .beam-btn-spinner-inner {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300%; height: 300%;
+            background: conic-gradient(from 0deg, transparent 0 340deg, var(--c-accent) 360deg);
+            animation: beam-spin 2s linear infinite;
+        }
+
+        .beam-btn-button {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            padding: 1px; /* border fina fake */
+            overflow: hidden;
+            background: none;
+            border: none;
+            line-height: 1;
+        }
+
+        .beam-btn-spinner-outer {
+            position: absolute;
+            top: -1000%; bottom: -1000%; left: -1000%; right: -1000%;
+            background: conic-gradient(from 0deg, transparent 0 340deg, var(--c-accent) 360deg);
+            animation: beam-spin-outer 2s linear infinite;
+            z-index: -1;
+        }
+
+        .beam-btn-content {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%; height: 100%;
+            background-color: var(--c-dark);
+            border-radius: 9999px;
+            padding: 1rem 2.5rem;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1);
+            overflow: hidden; 
+        }
+
+        .beam-btn-shimmer {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            transform: skewX(-12deg) translateX(-100%);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .beam-btn-wrapper:hover .beam-btn-shimmer {
+            opacity: 1;
+            animation: beam-shimmer 1.5s infinite;
+        }
+
+        .beam-btn-text {
+            position: relative;
+            z-index: 10;
+            font-family: var(--font-body);
+            font-size: 1.125rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            color: var(--c-bg);
+            text-transform: capitalize;
+        }
+
+        .beam-btn-icon {
+            position: relative;
+            z-index: 10;
+            margin-left: 1rem;
+            color: rgba(255,255,255,0.5); /* cor suave default */
+            transition: transform 0.2s ease, color 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .beam-btn-wrapper:hover .beam-btn-icon {
+            transform: translateX(4px);
+            color: var(--c-bg);
+        }
+
+        @keyframes beam-spin {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes beam-spin-outer {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes beam-shimmer {
+            0% { transform: translateX(-100%) skewX(-12deg); }
+            100% { transform: translateX(200%) skewX(-12deg); }
+        }
     </style>
 </head>
 <body>
@@ -671,7 +985,7 @@
             <!-- Coluna 1: Imagem -->
             <div class="project-creation-img-col">
                 <div class="project-img-wrapper">
-                    <img src="./sessao5.webp" alt="Arquitetura Autoral" class="project-creation-img">
+                    <img src="./sessao4.webp" alt="Arquitetura Autoral" class="project-creation-img">
                 </div>
             </div>
 
@@ -693,6 +1007,80 @@
         </div>
     </section>
 
+
+    <!-- ======================================= -->
+    <!--              6. FOOTER                  -->
+    <!-- ======================================= -->
+    <footer id="site-footer">
+        <div class="footer-top-container">
+            <!-- Left CTA -->
+            <div class="footer-cta-left">
+                <h2 class="footer-cta-text-clean">Pronto para materializar seu sonho?</h2>
+                
+                <!-- BTN MESA DESIGN SYSTEM: Beam Animation -->
+                <a href="javascript:void(0)" class="beam-btn-wrapper">
+                    <!-- Blur Glow -->
+                    <div class="beam-btn-glow"></div>
+                    <!-- Hover Inner Spinning Conic -->
+                    <div class="beam-btn-border-overflow">
+                        <div class="beam-btn-spinner-inner"></div>
+                    </div>
+                    <!-- Button proper -->
+                    <div class="beam-btn-button">
+                        <span class="beam-btn-spinner-outer"></span>
+                        <span class="beam-btn-content">
+                            <span class="beam-btn-shimmer"></span>
+                            <span class="beam-btn-text">Saiba mais</span>
+                            <span class="beam-btn-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </span>
+                        </span>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- Right Links -->
+            <div class="footer-links-right">
+                <div class="footer-col">
+                    <h4 class="footer-col-title">Links Rápidos</h4>
+                    <a href="javascript:void(0)" class="footer-link">Sobre</a>
+                    <a href="javascript:void(0)" class="footer-link">Serviços</a>
+                    <a href="javascript:void(0)" class="footer-link">Projetos</a>
+                    <a href="javascript:void(0)" class="footer-link">Relatos</a>
+                    <a href="javascript:void(0)" class="footer-link">Contato</a>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-col-title">Contato</h4>
+                    <p class="footer-text-info" style="display: flex; align-items: center; gap: 10px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--c-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        São Paulo, Brasil
+                    </p>
+                    <p class="footer-text-info" style="display: flex; align-items: center; gap: 10px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--c-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        +55 (11) 99999-9999
+                    </p>
+                    <p class="footer-text-info" style="display: flex; align-items: center; gap: 10px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--c-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        contato@axioma.com
+                    </p>
+                    <div class="footer-socials">
+                        <a href="javascript:void(0)" class="social-icon">IN</a>
+                        <a href="javascript:void(0)" class="social-icon">IG</a>
+                        <a href="javascript:void(0)" class="social-icon">FB</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-copyright">
+            <span>© 2026 Axioma <span style="margin: 0 4px; color: var(--c-accent)">✦</span> Construção Premium</span>
+            <span>Design Autoral</span>
+        </div>
+
+        <div class="footer-giant-text-container">
+            <h1 class="footer-giant-text"><span>A</span>XIOM<span>A</span></h1>
+        </div>
+    </footer>
 
     <!-- SCRIPTS ENGINES (GSAP & LENIS) -->
     <script>
