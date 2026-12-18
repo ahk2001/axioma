@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="es">
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Axioma - Site Completo (Dobra 1 e 2)</title>
+    <title>Axioma - Construcción de Alto Nivel</title>
     
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -42,6 +42,13 @@
         <!-- Header -->
         <header id="header">
             <img src="./assets/images/elemento logo fundo escuro.png" alt="Axioma Logo" id="logo">
+            <nav id="lang-switcher" aria-label="Selector de idioma">
+                <button type="button" class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+                <span class="lang-sep" aria-hidden="true">/</span>
+                <button type="button" class="lang-btn" data-lang="pt" aria-pressed="false">PT</button>
+                <span class="lang-sep" aria-hidden="true">/</span>
+                <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            </nav>
         </header>
 
         <!-- AXIOMA -->
@@ -59,24 +66,24 @@
             
             <!-- Coluna 1: Textos -->
             <div class="sobre-text-col">
-                <h2 class="sobre-title">AXIOMA: A ESSÊNCIA DO ALTO PADRÃO</h2>
-                <h3 class="sobre-subtitle">Materializando<br class="br-mobile"> sua visão de lar.</h3>
+                <h2 class="sobre-title" data-i18n="about.title">AXIOMA: LA ESENCIA DEL ALTO NIVEL</h2>
+                <h3 class="sobre-subtitle" data-i18n-html="about.subtitle">Materializando<br class="br-mobile"> tu visión de hogar.</h3>
                 
-                <p class="sobre-desc">
-                    Axioma, em sua essência, é uma verdade fundamental. Para nós, essa verdade reside na busca incessante pela excelência e na materialização de espaços que transcendem o conceito de moradia.
+                <p class="sobre-desc" data-i18n="about.p1">
+                    Axioma, en su esencia, es una verdad fundamental. Para nosotros, esa verdad reside en la búsqueda incansable de la excelencia y en la materialización de espacios que trascienden el concepto de vivienda.
                 </p>
-                <p class="sobre-desc">
-                    Somos uma construtora focada em alto padrão, onde cada detalhe é uma afirmação de sofisticação. Nossa precisão é o compromisso que assumimos, e o resultado é uma obra de arte habitável.
+                <p class="sobre-desc" data-i18n="about.p2">
+                    Somos una constructora enfocada en el alto nivel, donde cada detalle es una afirmación de sofisticación. Nuestra precisión es el compromiso que asumimos, y el resultado es una obra de arte habitable.
                 </p>
-                <p class="sobre-desc">
-                    Sua visão de lar, do conceito à execução impecável, encontra na Axioma o parceiro ideal. Utilizamos materiais nobres e design atemporal para criar legados.
+                <p class="sobre-desc" data-i18n="about.p3">
+                    Tu visión de hogar, desde el concepto hasta la ejecución impecable, encuentra en Axioma al socio ideal. Utilizamos materiales nobles y un diseño atemporal para crear legados.
                 </p>
             </div>
 
             <!-- Coluna 2: Imagem Animada -->
             <div class="sobre-img-col">
                 <div class="sobre-img-wrapper">
-                    <img src="./assets/images/SESSAO2.webp" alt="Arquitetura de Alto Padrão Axioma" class="sobre-img">
+                    <img src="./assets/images/SESSAO2.webp" alt="Arquitectura de Alto Nivel Axioma" class="sobre-img" data-i18n-alt="about.imgAlt">
                 </div>
             </div>
 
@@ -87,36 +94,36 @@
     <!--        3. PORTFÓLIO SECTION             -->
     <!-- ======================================= -->
     <section id="portfolio">
-        <h2 class="portfolio-title">NOSSO PORTFÓLIO</h2>
+        <h2 class="portfolio-title" data-i18n="portfolio.title">NUESTRO PORTAFOLIO</h2>
         <div class="gallery-container">
             <!-- Item 1 -->
             <div class="gallery-item" style="background-image: url('./assets/images/sessao3 img1.webp');">
-                <span class="gallery-title">VILLA LUMINA</span>
+                <span class="gallery-title" data-i18n="portfolio.item1">VILLA LUMINA</span>
             </div>
             
             <!-- Item 2 -->
             <div class="gallery-item" style="background-image: url('./assets/images/sessao3 img2.webp');">
-                <span class="gallery-title">RESIDENCIAL MIRANTE</span>
+                <span class="gallery-title" data-i18n="portfolio.item2">RESIDENCIAL MIRADOR</span>
             </div>
             
             <!-- Item 3 -->
             <div class="gallery-item" style="background-image: url('./assets/images/sessao3 img3.webp');">
-                <span class="gallery-title">RESIDENCIAL ÁTRIO</span>
+                <span class="gallery-title" data-i18n="portfolio.item3">RESIDENCIAL ATRIO</span>
             </div>
             
             <!-- Item 4 -->
             <div class="gallery-item" style="background-image: url('./assets/images/sessao3 img4.webp');">
-                <span class="gallery-title">RESERVA AXIOMA</span>
+                <span class="gallery-title" data-i18n="portfolio.item4">RESERVA AXIOMA</span>
             </div>
             
             <!-- Item 5 -->
             <div class="gallery-item" style="background-image: url('./assets/images/sessao3 img5.webp');">
-                <span class="gallery-title">VILLA HORIZON</span>
+                <span class="gallery-title" data-i18n="portfolio.item5">VILLA HORIZON</span>
             </div>
         </div>
 
-        <p class="portfolio-desc">
-            A excelência se revela nos detalhes. Nosso portfólio é o reflexo da nossa paixão por uma arquitetura atemporal e acabamentos impecáveis. Cada projeto entregue é uma nova referência no alto padrão.
+        <p class="portfolio-desc" data-i18n="portfolio.desc">
+            La excelencia se revela en los detalles. Nuestro portafolio es el reflejo de nuestra pasión por una arquitectura atemporal y acabados impecables. Cada proyecto entregado es un nuevo referente en el alto nivel.
         </p>
     </section>
 
@@ -126,11 +133,11 @@
     <section id="transformation">
         <div class="image-reveal-container">
             <!-- Imagens Desktop -->
-            <img src="./assets/images/sessao4 img antes.webp" alt="Projeto/Antes" class="transformation-img antes img-desktop">
-            <img src="./assets/images/sessao4 imgdepois.webp" alt="Realidade/Depois" class="transformation-img depois img-desktop">
+            <img src="./assets/images/sessao4 img antes.webp" alt="Proyecto/Antes" class="transformation-img antes img-desktop" data-i18n-alt="transform.beforeAlt">
+            <img src="./assets/images/sessao4 imgdepois.webp" alt="Realidad/Después" class="transformation-img depois img-desktop" data-i18n-alt="transform.afterAlt">
             <!-- Imagens Mobile (Formato 4:5) -->
-            <img src="./assets/images/sessao4 img antes mobile.webp" alt="Projeto/Antes Mobile" class="transformation-img antes img-mobile">
-            <img src="./assets/images/sessao4 img depois mobile.webp" alt="Realidade/Depois Mobile" class="transformation-img depois img-mobile">
+            <img src="./assets/images/sessao4 img antes mobile.webp" alt="Proyecto/Antes Móvil" class="transformation-img antes img-mobile" data-i18n-alt="transform.beforeMobileAlt">
+            <img src="./assets/images/sessao4 img depois mobile.webp" alt="Realidad/Después Móvil" class="transformation-img depois img-mobile" data-i18n-alt="transform.afterMobileAlt">
         </div>
     </section>
 
@@ -142,23 +149,23 @@
             <!-- Coluna 1: Imagem -->
             <div class="project-creation-img-col">
                 <div class="project-img-wrapper">
-                    <img src="./assets/images/sessao4.webp" alt="Arquitetura Autoral" class="project-creation-img">
+                    <img src="./assets/images/sessao4.webp" alt="Arquitectura de Autor" class="project-creation-img" data-i18n-alt="creation.imgAlt">
                 </div>
             </div>
 
             <!-- Coluna 2: Texto -->
             <div class="project-creation-text-col">
-                <h2 class="project-title">ARQUITETURA AUTORAL</h2>
-                <h3 class="project-subtitle">Onde a sua visão ganha forma e estrutura.</h3>
+                <h2 class="project-title" data-i18n="creation.title">ARQUITECTURA DE AUTOR</h2>
+                <h3 class="project-subtitle" data-i18n="creation.subtitle">Donde tu visión toma forma y estructura.</h3>
                 <!-- Inserindo 3 parágrafos elaborados como placeholders premium ou textos finais -->
-                <p class="project-desc">
-                    Acreditamos que cada projeto nasce de uma visão única. Nossa abordagem autoral transforma ideias abstratas em esboços precisos e, em seguida, em estruturas grandiosas. Desenvolvemos soluções arquitetônicas que refletem a sua identidade.
+                <p class="project-desc" data-i18n="creation.p1">
+                    Creemos que cada proyecto nace de una visión única. Nuestro enfoque de autor transforma ideas abstractas en bocetos precisos y, posteriormente, en estructuras grandiosas. Desarrollamos soluciones arquitectónicas que reflejan tu identidad.
                 </p>
-                <p class="project-desc">
-                    No processo de concepção, unimos estética inovadora e funcionalidade inteligente. Nossa equipe de especialistas dedica-se a entender as nuances do que você busca, garantindo projetos exclusivos, sustentáveis e tecnicamente impecáveis.
+                <p class="project-desc" data-i18n="creation.p2">
+                    En el proceso de concepción, unimos estética innovadora y funcionalidad inteligente. Nuestro equipo de especialistas se dedica a comprender los matices de lo que buscas, garantizando proyectos exclusivos, sostenibles y técnicamente impecables.
                 </p>
-                <p class="project-desc">
-                    O acompanhamento é integral do traço inicial ao último detalhe do acabamento. Com um design apurado e planejamento rigoroso, sua obra adquire o mais alto nível de performance estrutural e refinamento visual.
+                <p class="project-desc" data-i18n="creation.p3">
+                    El seguimiento es integral desde el trazo inicial hasta el último detalle del acabado. Con un diseño depurado y una planificación rigurosa, tu obra alcanza el más alto nivel de rendimiento estructural y refinamiento visual.
                 </p>
             </div>
         </div>
@@ -172,7 +179,7 @@
         <div class="footer-top-container">
             <!-- Left CTA -->
             <div class="footer-cta-left">
-                <h2 class="footer-cta-text-clean">Pronto para materializar seu sonho?</h2>
+                <h2 class="footer-cta-text-clean" data-i18n="footer.cta">¿Listo para materializar tu sueño?</h2>
                 
                 <!-- BTN MESA DESIGN SYSTEM: Beam Animation -->
                 <a href="javascript:void(0)" class="beam-btn-wrapper">
@@ -187,7 +194,7 @@
                         <span class="beam-btn-spinner-outer"></span>
                         <span class="beam-btn-content">
                             <span class="beam-btn-shimmer"></span>
-                            <span class="beam-btn-text">Saiba mais</span>
+                            <span class="beam-btn-text" data-i18n="footer.ctaBtn">Saber más</span>
                             <span class="beam-btn-icon">
                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                             </span>
@@ -199,18 +206,18 @@
             <!-- Right Links -->
             <div class="footer-links-right">
                 <div class="footer-col">
-                    <h4 class="footer-col-title">Links Rápidos</h4>
-                    <a href="javascript:void(0)" class="footer-link">Sobre</a>
-                    <a href="javascript:void(0)" class="footer-link">Serviços</a>
-                    <a href="javascript:void(0)" class="footer-link">Projetos</a>
-                    <a href="javascript:void(0)" class="footer-link">Relatos</a>
-                    <a href="javascript:void(0)" class="footer-link">Contato</a>
+                    <h4 class="footer-col-title" data-i18n="footer.quickLinksTitle">Enlaces Rápidos</h4>
+                    <a href="javascript:void(0)" class="footer-link" data-i18n="footer.linkAbout">Nosotros</a>
+                    <a href="javascript:void(0)" class="footer-link" data-i18n="footer.linkServices">Servicios</a>
+                    <a href="javascript:void(0)" class="footer-link" data-i18n="footer.linkProjects">Proyectos</a>
+                    <a href="javascript:void(0)" class="footer-link" data-i18n="footer.linkTestimonials">Testimonios</a>
+                    <a href="javascript:void(0)" class="footer-link" data-i18n="footer.linkContact">Contacto</a>
                 </div>
                 <div class="footer-col">
-                    <h4 class="footer-col-title">Contato</h4>
+                    <h4 class="footer-col-title" data-i18n="footer.contactTitle">Contacto</h4>
                     <p class="footer-text-info" style="display: flex; align-items: center; gap: 10px;">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--c-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                        São Paulo, Brasil
+                        <span data-i18n="footer.location">São Paulo, Brasil</span>
                     </p>
                     <p class="footer-text-info" style="display: flex; align-items: center; gap: 10px;">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--c-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
@@ -230,8 +237,8 @@
         </div>
         
         <div class="footer-copyright">
-            <span>© 2026 Axioma <span style="margin: 0 4px; color: var(--c-accent)">✦</span> Construção Premium</span>
-            <span>Design Autoral</span>
+            <span data-i18n-html="footer.copyright">© 2026 Axioma <span style="margin: 0 4px; color: var(--c-accent)">✦</span> Construcción Premium</span>
+            <span data-i18n="footer.designCredit">Diseño de Autor</span>
         </div>
 
         <div class="footer-giant-text-container">
